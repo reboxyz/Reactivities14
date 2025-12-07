@@ -32,6 +32,8 @@ namespace API.Extensions
                         IssuerSigningKey = key,
                         ValidateIssuer = false,
                         ValidateAudience = false,
+                        ValidateLifetime = true,
+                        ClockSkew = TimeSpan.Zero,  // Note! This will remove the 5-minute extra token validity
                     };
 
                     // SignalR Authentication with access_token

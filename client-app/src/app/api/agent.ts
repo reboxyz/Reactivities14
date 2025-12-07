@@ -48,8 +48,9 @@ axios.interceptors.response.use(
       data,
       status,
       config,
-    }: //headers,
-    { data: any; status: number; config: any; headers: any } = error.response!;
+      headers,
+    }: { data: any; status: number; config: any; headers: any } =
+      error.response!;
 
     switch (status) {
       case 400:
@@ -73,7 +74,19 @@ axios.interceptors.response.use(
         }
 
         break;
-
+      case 401: // Unauthorized
+        if (
+          status === 401 &&
+          headers["www-authenticate"]?.startsWith(
+            'Bearer error="invalid_token"'
+          )
+        ) {
+          // If error 401 but not related to JWT token validity, let the component such as the Form handle it
+          store.userStore.logout();
+          toast.error("Session expired - please login again.");
+          store.navigateStore.setNavigateToRoute("/"); // Home Page
+        }
+        break;
       case 404:
         store.navigateStore.setNavigateToRoute("/notfound");
         break;
@@ -125,6 +138,8 @@ const Account = {
     requests.post<IUser>("/account/login", user),
   register: (user: IUserFormValues): Promise<IUser> =>
     requests.post<IUser>("/account/register", user),
+  refreshToken: (): Promise<IUser> =>
+    requests.post<IUser>("/account/refreshToken", {}),
 };
 
 const Profiles = {

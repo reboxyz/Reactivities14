@@ -12,4 +12,5 @@ public class AppUser : IdentityUser
     public ICollection<Photo> Photos { get; set; } = new List<Photo>();
     public ICollection<UserFollowing> Followings { get; set; } = new List<UserFollowing>(); // Note! Current User's followings
     public ICollection<UserFollowing> Followers { get; set; } = new List<UserFollowing>(); // Note! Other AppUser observing or following this current User
+    public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>(); // JWT Refresh Tokens
 }

@@ -14,6 +14,6 @@ public static class HttpExtensions
             totalPages
         };
         response.Headers.TryAdd("Pagination", JsonSerializer.Serialize(paginationHeader));
-        response.Headers.TryAdd("Access-Control-Expose-Headers", "Pagination");
+        //response.Headers.TryAdd("Access-Control-Expose-Headers", "Pagination"); // "Pagination" is added in CORS policy definition
     }
 }
